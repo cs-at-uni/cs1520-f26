@@ -32,6 +32,7 @@ def find_big_prime(starting_number):
 
     return starting_number
 
+
 def is_prime(number):
     divisor = 3
     while divisor <= (number ** 0.5 + 1):
@@ -40,8 +41,6 @@ def is_prime(number):
         divisor += 1
 
     return True
-
-
 
 
 def is_probably_prime_basic(number):
@@ -56,16 +55,30 @@ def is_probably_prime_basic(number):
     return True
 
 
+def exponentiation_by_squaring_with_modulo(base, exponent, mod):
+    result = 1
+
+    while exponent > 1:
+        if exponent % 2 == 1:
+            result = (base * result) % mod
+            exponent = exponent - 1
+        base = (base * base) % mod
+        exponent = exponent // 2
+
+    return (result * base) % mod
+
+
 def is_probably_prime(number):
     # If 'number' is composite, I have a 0.5 chance of labeling it
-    # as such with one check.
+    # as such with one check (not true, but let's pretend it is for now)
     check_count = 10
 
     while check_count > 0:
         check_count -= 1
         base = randint(2, number - 1)
 
-        if (base ** (number-1)) % number != 1:
+        #if (base ** (number -1)) % number != 1:
+        if exponentiation_by_squaring_with_modulo(base,number - 1,number) != 1:
             return False
 
     return True
